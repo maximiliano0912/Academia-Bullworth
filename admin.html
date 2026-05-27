@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panel Admin</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+
+<header class="academy-header">
+
+    <div class="academy-brand-container">
+
+        <img src="img/Logo.png" class="academy-logo">
+
+        <div>
+
+            <h1 class="academy-name">
+                Bullworth Academy
+            </h1>
+
+            <p class="academy-slogan">
+                Panel Administrativo
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+<section class="admin-section">
+
+    <h2 class="admin-title">
+        Gestión de Usuarios
+    </h2>
+
+    <div id="adminUsersContainer" class="admin-users-grid">
+
+    </div>
+
+</section>
+
+<script>
+
+const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+
+if(!currentUser || currentUser.tipo !== 'directivo'){
+
+    alert('Acceso denegado');
+
+    window.location.href = 'index.html';
+
+}
+
+let users = JSON.parse(localStorage.getItem('bullworthUsers')) || [];
+
+const container = document.getElementById('adminUsersContainer');
+
+function renderUsers(){
+
+    container.innerHTML = '';
+
+    users.forEach((user,index)=>{
+
+        container.innerHTML += `
+
+        <div class="admin-user-card">
+
+            <img src="${user.foto}" class="admin-user-image">
+
+            <input type="text"
+                   value="${user.nombre}"
+                   id="nombre${index}">
+
+            <input type="text"
+                   value="${user.dni}"
+                   id="dni${index}">
+
+            <input type="text"
+                   value="${user.pais}"
+                   id="pais${index}">
+
+            <button onclick="saveUser(${index})"
+                    class="save-button">
+
+                Guardar
+
+            </button>
+
+            <button onclick="deleteUser(${index})"
+                    class="delete-button">
+
+                Eliminar
+
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function saveUser(index){
+
+    users[index].nombre =
+    document.getElementById(`nombre${index}`).value;
+
+    users[index].dni =
+    document.getElementById(`dni${index}`).value;
+
+    users[index].pais =
+    document.getElementById(`pais${index}`).value;
+
+    localStorage.setItem(
+        'bullworthUsers',
+        JSON.stringify(users)
+    );
+
+    alert('Usuario actualizado');
+
+}
+
+function deleteUser(index){
+
+    users.splice(index,1);
+
+    localStorage.setItem(
+        'bullworthUsers',
+        JSON.stringify(users)
+    );
+
+    renderUsers();
+
+}
+
+renderUsers();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Bullworth Academy</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="icon" href="img/Logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="academy-header">
+
+        <div class="academy-brand-container">
+
+            <img src="img/Logo.png" alt="Bullworth Logo" class="academy-logo">
+
+            <div>
+
+                <h1 class="academy-name">
+                    Bullworth Academy
+                </h1>
+
+                <p class="academy-slogan">
+                    Forging Leaders Since 1895
+                </p>
+
+            </div>
+
+        </div>
+
+        <nav class="academy-navigation">
+            <a href="index.html">Inicio</a>
+            <a href="materias.html">Materias</a>
+            <a href="alumnos.html">Alumnos</a>
+            <a href="profesores.html">Profesores</a>
+        </nav>
+
+    </header>
+
+    <section class="login-page-section">
+
+        <div class="login-container">
+
+            <div class="login-tabs">
+                <button class="tab-button active-tab" onclick="showLogin()">
+                    Iniciar Sesión
+                </button>
+
+                <button class="tab-button" onclick="showRegister()">
+                    Registrarse
+                </button>
+            </div>
+
+            <!-- LOGIN -->
+
+            <div id="loginBox">
+
+                <h2 class="login-title">
+                    Acceder a Bullworth Academy
+                </h2>
+
+                <form id="loginForm" class="academy-form">
+
+                    <input type="text" id="loginNombre" placeholder="Nombre y Apellido" required>
+
+                    <input type="text" id="loginDni" placeholder="DNI" required>
+
+                    <input type="password" id="loginPassword" placeholder="Contraseña" required>
+
+                    <button type="submit" class="academy-submit-button">
+                        Iniciar Sesión
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- REGISTER -->
+
+            <div id="registerBox" style="display:none;">
+
+                <h2 class="login-title">
+                    Crear Cuenta
+                </h2>
+
+                <form id="registerForm" class="academy-form">
+
+                    <select id="tipoCuenta" required>
+                        <option value="">Seleccionar tipo de cuenta</option>
+                        <option value="alumno">Alumno</option>
+                        <option value="profesor">Profesor</option>
+                        <option value="directivo">Directivo</option>
+                    </select>
+
+                    <input type="text" id="nombre" placeholder="Nombre y Apellido" required>
+
+                    <input type="text" id="dni" placeholder="DNI" required>
+
+                    <input type="password" id="password" placeholder="Contraseña" required>
+
+                    <input type="date" id="fechaNacimiento" required>
+
+                    <input type="text" id="pais" placeholder="País de nacimiento" required>
+
+                    <input type="text" id="direccion" placeholder="Dirección" required>
+
+                    <div id="escuelaContainer">
+                        <select id="escuelaAnterior">
+                            <option value="">Escuela anterior</option>
+                            <option value="Eico">Eico</option>
+                            <option value="Harvard">Harvard</option>
+                            <option value="Lugones">Lugones</option>
+                        </select>
+                    </div>
+
+                    <div id="trabajosContainer" style="display:none;">
+                        <input type="text" id="trabajos" placeholder="Títulos o labores anteriores">
+                    </div>
+
+                    <input type="file" id="foto" placeholder="image/*">
+
+                    <button type="submit" class="academy-submit-button">
+                        Crear Cuenta
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<script src="js/script.js"></script>
+</body>
+</html>
